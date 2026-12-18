@@ -1,0 +1,164 @@
+1          /* cap input rows for the captured run */
+2          options obs=100;
+NOTE: Option OBS changed to 100.
+3
+4          /* stand-in for the course datasets hw2.insurance_t_bin / hw2.insurance_t_bin_FINALMODEL / hw2.insurance_v_bin
+5             (the bank's binned insurance data): every predictor is categorical, as the script's header comment describes */
+6          libname hw2 ".";
+NOTE: Libref HW2 was successfully assigned as follows:
+      Engine:        PARQUET
+      Physical Name: /tmp/work/r_b46a6cc6064f4b3db18e021aa29e4b95
+7          %macro mk(ds, n, seed);
+8          data &ds;
+9          	call streaminit(&seed);
+10         	do i = 1 to &n;
+11         		INS = (rand('uniform') < 0.40);
+12         		DDA = (rand('uniform') < 0.65 - 0.15*INS);
+13         		NSF = (rand('uniform') < 0.40 + 0.10*INS);
+14         		IRA = (rand('uniform') < 0.35 + 0.20*INS);
+15         		ILS = (rand('uniform') < 0.45);
+16         		MM  = (rand('uniform') < 0.35 + 0.15*INS);
+17         		BRANCH = 'B' || put(1 + floor(rand('uniform')*2), 1.);
+18         		DDABAL_BIN = 'D' || put(1 + (rand('uniform') < 0.4 + 0.3*INS), 1.);
+19         		CHECKS_BIN = 'C' || put(1 + (rand('uniform') < 0.5), 1.);
+20         		TELLER_BIN = 'T' || put(1 + (rand('uniform') < 0.5), 1.);
+21         		SAVBAL_BIN = 'S' || put(1 + (rand('uniform') < 0.4 + 0.2*INS), 1.);
+22         		ATMAMT_BIN = 'A' || put(1 + (rand('uniform') < 0.5), 1.);
+23         		CDBAL_BIN  = 'K' || put(1 + (rand('uniform') < 0.3 + 0.1*INS), 1.);
+24         		INV = (rand('uniform') < 0.5);
+25         		CC  = (rand('uniform') < 0.5);
+26         		if rand('uniform') < 0.15 then INV = .;
+27         		if rand('uniform') < 0.15 then CC = .;
+28         		INV_BIN = put(INV, 4.); if INV = . then INV_BIN = 'MISS';
+29         		CC_BIN  = put(CC, 4.);  if CC = . then CC_BIN = 'MISS';
+30         		HMOWN = (rand('uniform') < 0.6); CCPURC = floor(rand('uniform')*3);
+31         		drop i;
+32         		output;
+33         	end;
+34         run;
+35         %mend;
+36         %mk(hw2.insurance_t_bin_FINALMODEL, 100, 11);
+
+NOTE: The data set HW2.INSURANCE_T_BIN_FINALMODEL has 100 observations and 19 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+37         %mk(hw2.insurance_v_bin, 100, 12);
+
+NOTE: The data set HW2.INSURANCE_V_BIN has 100 observations and 19 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+38
+39         /* Validation Data Cleaning to Match Training Data */
+40         data insurance_v_bin;
+41         	set hw2.insurance_v_bin;
+42
+43         	HMOWN_BIN = put(HMOWN, 4.);
+44         	if HMOWN_BIN = . then HMOWN_BIN = 'MISS';
+45
+46         	CC_BIN = put(CC, 4.);
+47         	if CC_BIN = . then CC_BIN = 'MISS';
+48
+49         	CCPURC_BIN = put(CCPURC, 4.);
+50         	if CCPURC_BIN = . then CCPURC_BIN = 'MISS';
+51
+52         	INV_BIN = put(INV, 4.);
+53         	if INV_BIN = . then INV_BIN = 'MISS';
+54
+55         run;
+NOTE: Character values have been converted to numeric values at the places given by: (Line):(Column).
+      44:5   47:5   50:5   53:5
+
+NOTE: There were 100 observations read from the data set HW2.INSURANCE_V_BIN.
+NOTE: The data set WORK.INSURANCE_V_BIN has 100 observations and 21 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.01 seconds
+      cpu time            0.01 seconds
+      
+
+56
+57         /* Validation Data Results - build model with training data and score on validation data */
+58         proc logistic data=hw2.insurance_t_bin_FINALMODEL plots(only)=ROC;
+59         	class DDA NSF IRA ILS MM BRANCH DDABAL_BIN CHECKS_BIN TELLER_BIN SAVBAL_BIN ATMAMT_BIN
+60         			CDBAL_BIN INV_BIN CC_BIN / param=ref;
+61         	model INS(event='1') = DDA NSF IRA ILS MM BRANCH DDABAL_BIN CHECKS_BIN TELLER_BIN SAVBAL_BIN ATMAMT_BIN CDBAL_BIN INV_BIN CC_BIN
+62         							DDA*IRA MM*DDABAL_BIN DDABAL_BIN*SAVBAL_BIN / clodds=pl clparm=pl;
+63         	score data = insurance_v_bin fitstat out=scored outroc=roc;
+64         	title 'Interaction Model for Insurance Product';
+65         run;
+NOTE: The data set WORK.SCORED has 100 observations and 25 variables.
+NOTE: The data set WORK.ROC has 100 observations and 7 variables.
+NOTE: PROCEDURE LOGISTIC used (Total process time):
+      real time           0.23 seconds
+      cpu time            0.22 seconds
+      
+
+66         quit;
+67
+68         /* Using the scored data, assign anything predicted above the threshold ~0.3 as a 1 and
+69         anything below the threshold as a 0 */
+70         data scored;
+71         	set scored;
+72         	if P_1 >= 0.3 then Pred_class = 1;
+73         	else Pred_class = 0;
+74         run;
+
+NOTE: There were 100 observations read from the data set WORK.SCORED.
+NOTE: The data set WORK.SCORED has 100 observations and 26 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.01 seconds
+      cpu time            0.01 seconds
+      
+
+75
+76         /* See frequency count */
+77         proc freq data=scored;
+78         	table INS*Pred_class;
+79         run;
+NOTE: There were 100 observations read from the data set WORK.SCORED.
+NOTE: PROCEDURE FREQ used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+80         quit;
+81
+82         /* Make Lift Chart on Validation Data */
+83         data work.roc;
+84         	set work.roc;
+85         	cutoff = _PROB_;
+86         	specif = 1 - _1MSPEC_;
+87         	depth = (_POS_ + _FALPOS_)/2124*100;
+88         	precision = _POS_ / (_POS_ + _FALPOS_);
+89         	acc = _POS_ + _NEG_;
+90         	lift = precision/0.3435;
+91         run;
+
+NOTE: There were 100 observations read from the data set WORK.ROC.
+NOTE: The data set WORK.ROC has 100 observations and 13 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.01 seconds
+      cpu time            0.01 seconds
+      
+
+92
+93         proc sgplot data=work.roc;
+94         	*where 0.005 <= depth <= 0.50;
+95         	series y = lift x = depth;
+96         	refline 1.0 / axis = y;
+97         	title1 "Lift Chart for Validation Data";
+98         	xaxis label = "Depth (%)";
+99         	yaxis label="Lift";
+100        run;
+NOTE: Listing image output written to ./ods_output/sgplot.svg.
+NOTE: PROCEDURE SGPLOT used (Total process time):
+      real time           0.08 seconds
+      cpu time            0.08 seconds
+      
+
+101        quit;

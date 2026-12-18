@@ -1,0 +1,8 @@
+{
+  "bundle": "t006_main_effects_forward_interactions",
+  "source_file": "Variable_Selection_Model_Building.sas",
+  "source_lines": "187-206",
+  "source_blob_sha": "91c6bb9f716f4ba50550a86a0c7f78f24d274c51",
+  "source_commit": "8aef92b24456a8b838a73a2fbb45efc113ae0e68",
+  "notes": "Main-effects PROC LOGISTIC and the forward-selection run over all 2-way interactions with INCLUDE=14. Data: stand-in for the binned table in autoexec.sas. Script is lines 187-206 of the original, unedited."
+}

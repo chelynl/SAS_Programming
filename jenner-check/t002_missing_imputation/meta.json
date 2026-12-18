@@ -1,0 +1,8 @@
+{
+  "bundle": "t002_missing_imputation",
+  "source_file": "Variable_Selection_Model_Building.sas",
+  "source_lines": "1-44",
+  "source_blob_sha": "91c6bb9f716f4ba50550a86a0c7f78f24d274c51",
+  "source_commit": "8aef92b24456a8b838a73a2fbb45efc113ae0e68",
+  "notes": "Missing-value report with PROC FORMAT + PROC FREQ and MISS imputation for HMOWN/CC/CCPURC/INV. Data: stand-in for hw2.insurance_t_bin created in autoexec.sas. Script is lines 1-44 of the original, unedited."
+}

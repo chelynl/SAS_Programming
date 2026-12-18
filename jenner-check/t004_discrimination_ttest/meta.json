@@ -1,0 +1,8 @@
+{
+  "bundle": "t004_discrimination_ttest",
+  "source_file": "Model_Assessment_and_Prediction.sas",
+  "source_lines": "18-38",
+  "source_blob_sha": "0012c9db94d929477546cb05afb741379faa235d",
+  "source_commit": "8aef92b24456a8b838a73a2fbb45efc113ae0e68",
+  "notes": "Final logistic model, predicted probabilities, then PROC TTEST for the coefficient of discrimination. Data: stand-in in autoexec.sas. Script is lines 18-38 of the original, unedited."
+}

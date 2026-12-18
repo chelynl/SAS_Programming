@@ -1,0 +1,95 @@
+1          /* cap input rows for the captured run */
+2          options obs=100;
+NOTE: Option OBS changed to 100.
+3
+4          /* stand-in for the course datasets hw2.insurance_t_bin / hw2.insurance_t_bin_FINALMODEL / hw2.insurance_v_bin
+5             (the bank's binned insurance data): every predictor is categorical, as the script's header comment describes */
+6          libname hw2 ".";
+NOTE: Libref HW2 was successfully assigned as follows:
+      Engine:        PARQUET
+      Physical Name: /tmp/work/r_c6cd9ea1184f4dcab5ba6e80c397b9fa
+7          %macro mk(ds, n, seed);
+8          data &ds;
+9          	call streaminit(&seed);
+10         	do i = 1 to &n;
+11         		INS = (rand('uniform') < 0.40);
+12         		DDA = (rand('uniform') < 0.65 - 0.15*INS);
+13         		NSF = (rand('uniform') < 0.40 + 0.10*INS);
+14         		IRA = (rand('uniform') < 0.35 + 0.20*INS);
+15         		ILS = (rand('uniform') < 0.45);
+16         		MM  = (rand('uniform') < 0.35 + 0.15*INS);
+17         		BRANCH = 'B' || put(1 + floor(rand('uniform')*2), 1.);
+18         		DDABAL_BIN = 'D' || put(1 + (rand('uniform') < 0.4 + 0.3*INS), 1.);
+19         		CHECKS_BIN = 'C' || put(1 + (rand('uniform') < 0.5), 1.);
+20         		TELLER_BIN = 'T' || put(1 + (rand('uniform') < 0.5), 1.);
+21         		SAVBAL_BIN = 'S' || put(1 + (rand('uniform') < 0.4 + 0.2*INS), 1.);
+22         		ATMAMT_BIN = 'A' || put(1 + (rand('uniform') < 0.5), 1.);
+23         		CDBAL_BIN  = 'K' || put(1 + (rand('uniform') < 0.3 + 0.1*INS), 1.);
+24         		INV = (rand('uniform') < 0.5);
+25         		CC  = (rand('uniform') < 0.5);
+26         		if rand('uniform') < 0.15 then INV = .;
+27         		if rand('uniform') < 0.15 then CC = .;
+28         		INV_BIN = put(INV, 4.); if INV = . then INV_BIN = 'MISS';
+29         		CC_BIN  = put(CC, 4.);  if CC = . then CC_BIN = 'MISS';
+30         		HMOWN = (rand('uniform') < 0.6); CCPURC = floor(rand('uniform')*3);
+31         		drop i;
+32         		output;
+33         	end;
+34         run;
+35         %mend;
+36         %mk(hw2.insurance_t_bin_FINALMODEL, 100, 11);
+
+NOTE: The data set HW2.INSURANCE_T_BIN_FINALMODEL has 100 observations and 19 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+37         %mk(hw2.insurance_v_bin, 100, 12);
+
+NOTE: The data set HW2.INSURANCE_V_BIN has 100 observations and 19 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+38         data insurance_t_bin; set hw2.insurance_t_bin_FINALMODEL; run;
+
+NOTE: There were 100 observations read from the data set HW2.INSURANCE_T_BIN_FINALMODEL.
+NOTE: The data set WORK.INSURANCE_T_BIN has 100 observations and 19 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+39
+40         /* Main Effects model */
+41         proc logistic data=insurance_t_bin plots(only)=(oddsratio);
+42         	class DDA NSF IRA ILS MM BRANCH DDABAL_BIN CHECKS_BIN TELLER_BIN SAVBAL_BIN ATMAMT_BIN
+43         			CDBAL_BIN INV_BIN CC_BIN / param=ref;
+44         	model INS(event='1') = DDA NSF IRA ILS MM BRANCH DDABAL_BIN CHECKS_BIN TELLER_BIN SAVBAL_BIN
+45         							ATMAMT_BIN CDBAL_BIN INV_BIN CC_BIN / clodds=pl clparm=pl;
+46         	title "Main Effects Model of Insurance Data";
+47         run;
+NOTE: PROCEDURE LOGISTIC used (Total process time):
+      real time           0.14 seconds
+      cpu time            0.14 seconds
+      
+
+48         quit;
+49
+50         /* Forward selection to check for significant 2-way interactions and include 14 main effects variables*/
+51         proc logistic data=insurance_t_bin plots(only)=(oddsratio);
+52         	class DDA NSF IRA ILS MM BRANCH DDABAL_BIN CHECKS_BIN TELLER_BIN SAVBAL_BIN ATMAMT_BIN
+53         			CDBAL_BIN INV_BIN CC_BIN / param=ref;
+54         	model INS(event='1') = DDA NSF IRA ILS MM BRANCH DDABAL_BIN CHECKS_BIN TELLER_BIN SAVBAL_BIN ATMAMT_BIN CDBAL_BIN INV_BIN CC_BIN
+55         							DDA|NSF|IRA|ILS|MM|BRANCH|DDABAL_BIN|CHECKS_BIN|TELLER_BIN|SAVBAL_BIN|ATMAMT_BIN|CDBAL_BIN|INV_BIN|CC_BIN @2
+56         							/ include=14 slentry=0.002 selection=forward clodds=pl clparm=pl;
+57         	title "Modeling Interactions in Insurance Data";
+58         run;
+NOTE: PROCEDURE LOGISTIC used (Total process time):
+      real time           0.09 seconds
+      cpu time            0.09 seconds
+      
+
+59         quit;

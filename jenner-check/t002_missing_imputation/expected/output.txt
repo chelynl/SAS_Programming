@@ -1,0 +1,111 @@
+                                                   The Jenner System               17:57 Friday, December 18, 2026     1
+
+                                                   The FREQ Procedure
+
+                                                BRANCH         Frequency
+                                                ------------------------
+                                                Not Missing         100
+
+                                                DDABAL_BIN     Frequency
+                                                ------------------------
+                                                Not Missing         100
+
+                                                CHECKS_BIN     Frequency
+                                                ------------------------
+                                                Not Missing         100
+
+                                                TELLER_BIN     Frequency
+                                                ------------------------
+                                                Not Missing         100
+
+                                                SAVBAL_BIN     Frequency
+                                                ------------------------
+                                                Not Missing         100
+
+                                                ATMAMT_BIN     Frequency
+                                                ------------------------
+                                                Not Missing         100
+
+                                                CDBAL_BIN      Frequency
+                                                ------------------------
+                                                Not Missing         100
+
+                                                INV_BIN        Frequency
+                                                ------------------------
+                                                Not Missing         100
+
+                                                CC_BIN         Frequency
+                                                ------------------------
+                                                Not Missing         100
+
+                                                INS            Frequency
+                                                ------------------------
+                                                Not Missing         100
+
+                                                DDA            Frequency
+                                                ------------------------
+                                                Not Missing         100
+
+                                                NSF            Frequency
+                                                ------------------------
+                                                Not Missing         100
+
+                                                IRA            Frequency
+                                                ------------------------
+                                                Not Missing         100
+
+                                                ILS            Frequency
+                                                ------------------------
+                                                Not Missing         100
+
+                                                MM             Frequency
+                                                ------------------------
+                                                Not Missing         100
+
+                                                INV            Frequency
+                                                ------------------------
+                                                Missing              11
+                                                Not Missing          89
+
+                                                CC             Frequency
+                                                ------------------------
+                                                Missing              18
+                                                Not Missing          82
+
+                                                HMOWN          Frequency
+                                                ------------------------
+                                                Not Missing         100
+
+                                                CCPURC         Frequency
+                                                ------------------------
+                                                Not Missing         100
+                                                   The Jenner System               17:57 Friday, December 18, 2026     2
+
+                                                   The FREQ Procedure
+
+                                                                   Cumulative    Cumulative
+                             HMOWN_BIN    Frequency     Percent     Frequency      Percent
+                             --------------------------------------------------------------
+                                0               37       37.00            37        37.00
+                                1               63       63.00           100       100.00
+
+                                                                 Cumulative    Cumulative
+                              CC_BIN    Frequency     Percent     Frequency      Percent
+                              -----------------------------------------------------------
+                                 0            35       35.00            35        35.00
+                                 1            47       47.00            82        82.00
+                              MISS            18       18.00           100       100.00
+
+                                                                   Cumulative    Cumulative
+                            CCPURC_BIN    Frequency     Percent     Frequency      Percent
+                            ---------------------------------------------------------------
+                               0                38       38.00            38        38.00
+                               1                28       28.00            66        66.00
+                               2                34       34.00           100       100.00
+
+                                                                  Cumulative    Cumulative
+                              INV_BIN    Frequency     Percent     Frequency      Percent
+                              ------------------------------------------------------------
+                                 0             45       45.00            45        45.00
+                                 1             44       44.00            89        89.00
+                              MISS             11       11.00           100       100.00

@@ -1,0 +1,1009 @@
+                                                   The Jenner System               17:57 Friday, December 18, 2026     1
+
+                                                   The FREQ Procedure
+
+Number of Variable Levels
+
+Variable                 Levels
+--------------------------------
+DDA                           2
+INS                           2
+DIRDEP                        2
+NSF                           2
+SAV                           2
+ATM                           2
+CD                            2
+IRA                           2
+LOC                           2
+ILS                           2
+MM                            2
+MTG                           2
+SDB                           2
+MOVED                         2
+INAREA                        2
+INV                           2
+CC                            2
+HMOWN                         2
+
+
+                                                  Table of DDA by INS
+
+                                          DDA       INS
+
+                                          Frequency|
+                                          Percent  |
+                                          Row Pct  |
+                                          Col Pct  |       0|       1|  Total
+                                          ---------+--------+--------+
+                                                 0 |     13 |     12 |     25
+                                                   |  13.00 |  12.00 |  25.00
+                                                   |  52.00 |  48.00 |
+                                                   |  22.03 |  29.27 |
+                                          ---------+--------+--------+
+                                                 1 |     46 |     29 |     75
+                                                   |  46.00 |  29.00 |  75.00
+                                                   |  61.33 |  38.67 |
+                                                   |  77.97 |  70.73 |
+                                          ---------+--------+--------+
+                                          Total          59       41      100
+                                                      59.00    41.00   100.00
+
+                                           Statistics for Table of DDA by INS
+
+                                 Statistic                     DF       Value      Prob
+                                 ------------------------------------------------------
+                                 Chi-Square                     1      0.6752    0.4112
+                                 Likelihood Ratio Chi-Square    1      0.6693    0.4133
+                                 Continuity Adj. Chi-Square     1      0.3445    0.5572
+                                 Mantel-Haenszel Chi-Square     1      0.6685    0.4136
+                                 Phi Coefficient                      -0.0822
+                                 Contingency Coefficient               0.0819
+                                 Cramer's V                           -0.0822
+
+                                           Fisher's Exact Test
+                                           ----------------------------------
+                                           Cell (1,1) Frequency (F)        13
+                                           Left-sided Pr <= F          0.2773
+                                           Right-sided Pr >= F         0.8545
+
+                                           Table Probability (P)       0.1318
+                                           Two-sided Pr <= P           0.4838
+
+
+                                             Odds Ratio and Relative Risks
+
+                           Statistic                        Value       95% Confidence Limits
+                           ------------------------------------------------------------------
+                           Odds Ratio                      0.6830        0.2744        1.7000
+                           Relative Risk (Column 1)        0.8478        0.5586        1.2869
+                           Relative Risk (Column 2)        1.2414        0.7547        2.0420
+
+                                                   Sample Size = 100
+
+
+                                                 Table of DIRDEP by INS
+
+                                          DIRDEP     INS
+
+                                          Frequency|
+                                          Percent  |
+                                          Row Pct  |
+                                          Col Pct  |       0|       1|  Total
+                                          ---------+--------+--------+
+                                                 0 |     42 |     30 |     72
+                                                   |  42.00 |  30.00 |  72.00
+                                                   |  58.33 |  41.67 |
+                                                   |  71.19 |  73.17 |
+                                          ---------+--------+--------+
+                                                 1 |     17 |     11 |     28
+                                                   |  17.00 |  11.00 |  28.00
+                                                   |  60.71 |  39.29 |
+                                                   |  28.81 |  26.83 |
+                                          ---------+--------+--------+
+                                          Total          59       41      100
+                                                      59.00    41.00   100.00
+
+                                         Statistics for Table of DIRDEP by INS
+
+                                 Statistic                     DF       Value      Prob
+                                 ------------------------------------------------------
+                                 Chi-Square                     1      0.0472    0.8279
+                                 Likelihood Ratio Chi-Square    1      0.0474    0.8277
+                                 Continuity Adj. Chi-Square     1      0.0000    1.0000
+                                 Mantel-Haenszel Chi-Square     1      0.0468    0.8288
+                                 Phi Coefficient                      -0.0217
+                                 Contingency Coefficient               0.0217
+                                 Cramer's V                           -0.0217
+
+                                           Fisher's Exact Test
+                                           ----------------------------------
+                                           Cell (1,1) Frequency (F)        42
+                                           Left-sided Pr <= F          0.5060
+                                           Right-sided Pr >= F         0.6694
+
+                                           Table Probability (P)       0.1754
+                                           Two-sided Pr <= P           1.0000
+
+
+                                             Odds Ratio and Relative Risks
+
+                           Statistic                        Value       95% Confidence Limits
+                           ------------------------------------------------------------------
+                           Odds Ratio                      0.9059        0.3715        2.2092
+                           Relative Risk (Column 1)        0.9608        0.6729        1.3719
+                           Relative Risk (Column 2)        1.0606        0.6209        1.8118
+
+                                                   Sample Size = 100
+
+
+                                                  Table of NSF by INS
+
+                                          NSF       INS
+
+                                          Frequency|
+                                          Percent  |
+                                          Row Pct  |
+                                          Col Pct  |       0|       1|  Total
+                                          ---------+--------+--------+
+                                                 0 |     52 |     35 |     87
+                                                   |  52.00 |  35.00 |  87.00
+                                                   |  59.77 |  40.23 |
+                                                   |  88.14 |  85.37 |
+                                          ---------+--------+--------+
+                                                 1 |      7 |      6 |     13
+                                                   |   7.00 |   6.00 |  13.00
+                                                   |  53.85 |  46.15 |
+                                                   |  11.86 |  14.63 |
+                                          ---------+--------+--------+
+                                          Total          59       41      100
+                                                      59.00    41.00   100.00
+
+                                           Statistics for Table of NSF by INS
+
+                                 Statistic                     DF       Value      Prob
+                                 ------------------------------------------------------
+                                 Chi-Square                     1      0.1641    0.6854
+                                 Likelihood Ratio Chi-Square    1      0.1626    0.6868
+                                 Continuity Adj. Chi-Square     1      0.0106    0.9181
+                                 Mantel-Haenszel Chi-Square     1      0.1624    0.6869
+                                 Phi Coefficient                       0.0405
+                                 Contingency Coefficient               0.0405
+                                 Cramer's V                            0.0405
+
+                                           Fisher's Exact Test
+                                           ----------------------------------
+                                           Cell (1,1) Frequency (F)        52
+                                           Left-sided Pr <= F          0.7619
+                                           Right-sided Pr >= F         0.4538
+
+                                           Table Probability (P)       0.2157
+                                           Two-sided Pr <= P           0.7663
+
+
+                                             Odds Ratio and Relative Risks
+
+                           Statistic                        Value       95% Confidence Limits
+                           ------------------------------------------------------------------
+                           Odds Ratio                      1.2735        0.3946        4.1097
+                           Relative Risk (Column 1)        1.1100        0.6521        1.8896
+                           Relative Risk (Column 2)        0.8716        0.4593        1.6540
+
+                                                   Sample Size = 100
+
+
+                                                  Table of SAV by INS
+
+                                          SAV       INS
+
+                                          Frequency|
+                                          Percent  |
+                                          Row Pct  |
+                                          Col Pct  |       0|       1|  Total
+                                          ---------+--------+--------+
+                                                 0 |     36 |     22 |     58
+                                                   |  36.00 |  22.00 |  58.00
+                                                   |  62.07 |  37.93 |
+                                                   |  61.02 |  53.66 |
+                                          ---------+--------+--------+
+                                                 1 |     23 |     19 |     42
+                                                   |  23.00 |  19.00 |  42.00
+                                                   |  54.76 |  45.24 |
+                                                   |  38.98 |  46.34 |
+                                          ---------+--------+--------+
+                                          Total          59       41      100
+                                                      59.00    41.00   100.00
+
+                                           Statistics for Table of SAV by INS
+
+                                 Statistic                     DF       Value      Prob
+                                 ------------------------------------------------------
+                                 Chi-Square                     1      0.5377    0.4634
+                                 Likelihood Ratio Chi-Square    1      0.5367    0.4638
+                                 Continuity Adj. Chi-Square     1      0.2780    0.5980
+                                 Mantel-Haenszel Chi-Square     1      0.5323    0.4656
+                                 Phi Coefficient                       0.0733
+                                 Contingency Coefficient               0.0731
+                                 Cramer's V                            0.0733
+
+                                           Fisher's Exact Test
+                                           ----------------------------------
+                                           Cell (1,1) Frequency (F)        36
+                                           Left-sided Pr <= F          0.8262
+                                           Right-sided Pr >= F         0.2986
+
+                                           Table Probability (P)       0.1249
+                                           Two-sided Pr <= P           0.5384
+
+
+                                             Odds Ratio and Relative Risks
+
+                           Statistic                        Value       95% Confidence Limits
+                           ------------------------------------------------------------------
+                           Odds Ratio                      1.3518        0.6034        3.0282
+                           Relative Risk (Column 1)        1.1334        0.8062        1.5934
+                           Relative Risk (Column 2)        0.8385        0.5251        1.3390
+
+                                                   Sample Size = 100
+
+
+                                                  Table of ATM by INS
+
+                                          ATM       INS
+
+                                          Frequency|
+                                          Percent  |
+                                          Row Pct  |
+                                          Col Pct  |       0|       1|  Total
+                                          ---------+--------+--------+
+                                                 0 |     12 |     20 |     32
+                                                   |  12.00 |  20.00 |  32.00
+                                                   |  37.50 |  62.50 |
+                                                   |  20.34 |  48.78 |
+                                          ---------+--------+--------+
+                                                 1 |     47 |     21 |     68
+                                                   |  47.00 |  21.00 |  68.00
+                                                   |  69.12 |  30.88 |
+                                                   |  79.66 |  51.22 |
+                                          ---------+--------+--------+
+                                          Total          59       41      100
+                                                      59.00    41.00   100.00
+
+                                           Statistics for Table of ATM by INS
+
+                                 Statistic                     DF       Value      Prob
+                                 ------------------------------------------------------
+                                 Chi-Square                     1      8.9925    0.0027
+                                 Likelihood Ratio Chi-Square    1      8.9624    0.0028
+                                 Continuity Adj. Chi-Square     1      7.7330    0.0054
+                                 Mantel-Haenszel Chi-Square     1      8.9026    0.0028
+                                 Phi Coefficient                      -0.2999
+                                 Contingency Coefficient               0.2872
+                                 Cramer's V                           -0.2999
+
+                                           Fisher's Exact Test
+                                           ----------------------------------
+                                           Cell (1,1) Frequency (F)        12
+                                           Left-sided Pr <= F          0.0028
+                                           Right-sided Pr >= F         0.9993
+
+                                           Table Probability (P)       0.0021
+                                           Two-sided Pr <= P           0.0043
+
+
+                                             Odds Ratio and Relative Risks
+
+                           Statistic                        Value       95% Confidence Limits
+                           ------------------------------------------------------------------
+                           Odds Ratio                      0.2681        0.1110        0.6472
+                           Relative Risk (Column 1)        0.5426        0.3375        0.8722
+                           Relative Risk (Column 2)        2.0238        1.2963        3.1597
+
+                                                   Sample Size = 100
+
+
+                                                   Table of CD by INS
+
+                                          CD        INS
+
+                                          Frequency|
+                                          Percent  |
+                                          Row Pct  |
+                                          Col Pct  |       0|       1|  Total
+                                          ---------+--------+--------+
+                                                 0 |     51 |     31 |     82
+                                                   |  51.00 |  31.00 |  82.00
+                                                   |  62.20 |  37.80 |
+                                                   |  86.44 |  75.61 |
+                                          ---------+--------+--------+
+                                                 1 |      8 |     10 |     18
+                                                   |   8.00 |  10.00 |  18.00
+                                                   |  44.44 |  55.56 |
+                                                   |  13.56 |  24.39 |
+                                          ---------+--------+--------+
+                                          Total          59       41      100
+                                                      59.00    41.00   100.00
+
+                                           Statistics for Table of CD by INS
+
+                                 Statistic                     DF       Value      Prob
+                                 ------------------------------------------------------
+                                 Chi-Square                     1      1.9226    0.1656
+                                 Likelihood Ratio Chi-Square    1      1.8926    0.1689
+                                 Continuity Adj. Chi-Square     1      1.2588    0.2619
+                                 Mantel-Haenszel Chi-Square     1      1.9033    0.1677
+                                 Phi Coefficient                       0.1387
+                                 Contingency Coefficient               0.1373
+                                 Cramer's V                            0.1387
+
+                                           Fisher's Exact Test
+                                           ----------------------------------
+                                           Cell (1,1) Frequency (F)        51
+                                           Left-sided Pr <= F          0.9498
+                                           Right-sided Pr >= F         0.1313
+
+                                           Table Probability (P)       0.0811
+                                           Two-sided Pr <= P           0.1924
+
+
+                                             Odds Ratio and Relative Risks
+
+                           Statistic                        Value       95% Confidence Limits
+                           ------------------------------------------------------------------
+                           Odds Ratio                      2.0565        0.7332        5.7677
+                           Relative Risk (Column 1)        1.3994        0.8128        2.4095
+                           Relative Risk (Column 2)        0.6805        0.4136        1.1195
+
+                                                   Sample Size = 100
+
+
+                                                  Table of IRA by INS
+
+                                          IRA       INS
+
+                                          Frequency|
+                                          Percent  |
+                                          Row Pct  |
+                                          Col Pct  |       0|       1|  Total
+                                          ---------+--------+--------+
+                                                 0 |     55 |     31 |     86
+                                                   |  55.00 |  31.00 |  86.00
+                                                   |  63.95 |  36.05 |
+                                                   |  93.22 |  75.61 |
+                                          ---------+--------+--------+
+                                                 1 |      4 |     10 |     14
+                                                   |   4.00 |  10.00 |  14.00
+                                                   |  28.57 |  71.43 |
+                                                   |   6.78 |  24.39 |
+                                          ---------+--------+--------+
+                                          Total          59       41      100
+                                                      59.00    41.00   100.00
+
+                                           Statistics for Table of IRA by INS
+
+                                 Statistic                     DF       Value      Prob
+                                 ------------------------------------------------------
+                                 Chi-Square                     1      6.2310    0.0126
+                                 Likelihood Ratio Chi-Square    1      6.1863    0.0129
+                                 Continuity Adj. Chi-Square     1      4.8542    0.0276
+                                 Mantel-Haenszel Chi-Square     1      6.1687    0.0130
+                                 Phi Coefficient                       0.2496
+                                 Contingency Coefficient               0.2422
+                                 Cramer's V                            0.2496
+
+                                           Fisher's Exact Test
+                                           ----------------------------------
+                                           Cell (1,1) Frequency (F)        55
+                                           Left-sided Pr <= F          0.9973
+                                           Right-sided Pr >= F         0.0142
+
+                                           Table Probability (P)       0.0115
+                                           Two-sided Pr <= P           0.0183
+
+
+                                             Odds Ratio and Relative Risks
+
+                           Statistic                        Value       95% Confidence Limits
+                           ------------------------------------------------------------------
+                           Odds Ratio                      4.4355        1.2832       15.3315
+                           Relative Risk (Column 1)        2.2384        0.9631        5.2020
+                           Relative Risk (Column 2)        0.5047        0.3267        0.7795
+
+                                                   Sample Size = 100
+
+
+                                                  Table of LOC by INS
+
+                                          LOC       INS
+
+                                          Frequency|
+                                          Percent  |
+                                          Row Pct  |
+                                          Col Pct  |       0|       1|  Total
+                                          ---------+--------+--------+
+                                                 0 |     53 |     39 |     92
+                                                   |  53.00 |  39.00 |  92.00
+                                                   |  57.61 |  42.39 |
+                                                   |  89.83 |  95.12 |
+                                          ---------+--------+--------+
+                                                 1 |      6 |      2 |      8
+                                                   |   6.00 |   2.00 |   8.00
+                                                   |  75.00 |  25.00 |
+                                                   |  10.17 |   4.88 |
+                                          ---------+--------+--------+
+                                          Total          59       41      100
+                                                      59.00    41.00   100.00
+
+                                           Statistics for Table of LOC by INS
+
+                                 Statistic                     DF       Value      Prob
+                                 ------------------------------------------------------
+                                 Chi-Square                     1      0.9203    0.3374
+                                 Likelihood Ratio Chi-Square    1      0.9740    0.3237
+                                 Continuity Adj. Chi-Square     1      0.3417    0.5588
+                                 Mantel-Haenszel Chi-Square     1      0.9110    0.3398
+                                 Phi Coefficient                      -0.0959
+                                 Contingency Coefficient               0.0955
+                                 Cramer's V                           -0.0959
+
+            WARNING: 50% of the cells have expected counts less than 5. Chi-Square may not be a valid test.
+
+                                           Fisher's Exact Test
+                                           ----------------------------------
+                                           Cell (1,1) Frequency (F)        53
+                                           Left-sided Pr <= F          0.2856
+                                           Right-sided Pr >= F         0.9129
+
+                                           Table Probability (P)       0.1985
+                                           Two-sided Pr <= P           0.4655
+
+
+                                             Odds Ratio and Relative Risks
+
+                           Statistic                        Value       95% Confidence Limits
+                           ------------------------------------------------------------------
+                           Odds Ratio                      0.4530        0.0867        2.3655
+                           Relative Risk (Column 1)        0.7681        0.4963        1.1888
+                           Relative Risk (Column 2)        1.6957        0.4988        5.7644
+
+                                                   Sample Size = 100
+
+
+                                                  Table of ILS by INS
+
+                                          ILS       INS
+
+                                          Frequency|
+                                          Percent  |
+                                          Row Pct  |
+                                          Col Pct  |       0|       1|  Total
+                                          ---------+--------+--------+
+                                                 0 |     54 |     38 |     92
+                                                   |  54.00 |  38.00 |  92.00
+                                                   |  58.70 |  41.30 |
+                                                   |  91.53 |  92.68 |
+                                          ---------+--------+--------+
+                                                 1 |      5 |      3 |      8
+                                                   |   5.00 |   3.00 |   8.00
+                                                   |  62.50 |  37.50 |
+                                                   |   8.47 |   7.32 |
+                                          ---------+--------+--------+
+                                          Total          59       41      100
+                                                      59.00    41.00   100.00
+
+                                           Statistics for Table of ILS by INS
+
+                                 Statistic                     DF       Value      Prob
+                                 ------------------------------------------------------
+                                 Chi-Square                     1      0.0440    0.8338
+                                 Likelihood Ratio Chi-Square    1      0.0444    0.8331
+                                 Continuity Adj. Chi-Square     1      0.0000    1.0000
+                                 Mantel-Haenszel Chi-Square     1      0.0436    0.8346
+                                 Phi Coefficient                      -0.0210
+                                 Contingency Coefficient               0.0210
+                                 Cramer's V                           -0.0210
+
+            WARNING: 50% of the cells have expected counts less than 5. Chi-Square may not be a valid test.
+
+                                           Fisher's Exact Test
+                                           ----------------------------------
+                                           Cell (1,1) Frequency (F)        54
+                                           Left-sided Pr <= F          0.5724
+                                           Right-sided Pr >= F         0.7144
+
+                                           Table Probability (P)       0.2868
+                                           Two-sided Pr <= P           1.0000
+
+
+                                             Odds Ratio and Relative Risks
+
+                           Statistic                        Value       95% Confidence Limits
+                           ------------------------------------------------------------------
+                           Odds Ratio                      0.8526        0.1921        3.7844
+                           Relative Risk (Column 1)        0.9391        0.5346        1.6498
+                           Relative Risk (Column 2)        1.1014        0.4358        2.7837
+
+                                                   Sample Size = 100
+
+
+                                                   Table of MM by INS
+
+                                          MM        INS
+
+                                          Frequency|
+                                          Percent  |
+                                          Row Pct  |
+                                          Col Pct  |       0|       1|  Total
+                                          ---------+--------+--------+
+                                                 0 |     48 |     31 |     79
+                                                   |  48.00 |  31.00 |  79.00
+                                                   |  60.76 |  39.24 |
+                                                   |  81.36 |  75.61 |
+                                          ---------+--------+--------+
+                                                 1 |     11 |     10 |     21
+                                                   |  11.00 |  10.00 |  21.00
+                                                   |  52.38 |  47.62 |
+                                                   |  18.64 |  24.39 |
+                                          ---------+--------+--------+
+                                          Total          59       41      100
+                                                      59.00    41.00   100.00
+
+                                           Statistics for Table of MM by INS
+
+                                 Statistic                     DF       Value      Prob
+                                 ------------------------------------------------------
+                                 Chi-Square                     1      0.4814    0.4878
+                                 Likelihood Ratio Chi-Square    1      0.4769    0.4898
+                                 Continuity Adj. Chi-Square     1      0.1974    0.6568
+                                 Mantel-Haenszel Chi-Square     1      0.4766    0.4900
+                                 Phi Coefficient                       0.0694
+                                 Contingency Coefficient               0.0692
+                                 Cramer's V                            0.0694
+
+                                           Fisher's Exact Test
+                                           ----------------------------------
+                                           Cell (1,1) Frequency (F)        48
+                                           Left-sided Pr <= F          0.8275
+                                           Right-sided Pr >= F         0.3262
+
+                                           Table Probability (P)       0.1537
+                                           Two-sided Pr <= P           0.6185
+
+
+                                             Odds Ratio and Relative Risks
+
+                           Statistic                        Value       95% Confidence Limits
+                           ------------------------------------------------------------------
+                           Odds Ratio                      1.4076        0.5346        3.7064
+                           Relative Risk (Column 1)        1.1600        0.7436        1.8094
+                           Relative Risk (Column 2)        0.8241        0.4871        1.3942
+
+                                                   Sample Size = 100
+
+
+                                                  Table of MTG by INS
+
+                                          MTG       INS
+
+                                          Frequency|
+                                          Percent  |
+                                          Row Pct  |
+                                          Col Pct  |       0|       1|  Total
+                                          ---------+--------+--------+
+                                                 0 |     48 |     31 |     79
+                                                   |  48.00 |  31.00 |  79.00
+                                                   |  60.76 |  39.24 |
+                                                   |  81.36 |  75.61 |
+                                          ---------+--------+--------+
+                                                 1 |     11 |     10 |     21
+                                                   |  11.00 |  10.00 |  21.00
+                                                   |  52.38 |  47.62 |
+                                                   |  18.64 |  24.39 |
+                                          ---------+--------+--------+
+                                          Total          59       41      100
+                                                      59.00    41.00   100.00
+
+                                           Statistics for Table of MTG by INS
+
+                                 Statistic                     DF       Value      Prob
+                                 ------------------------------------------------------
+                                 Chi-Square                     1      0.4814    0.4878
+                                 Likelihood Ratio Chi-Square    1      0.4769    0.4898
+                                 Continuity Adj. Chi-Square     1      0.1974    0.6568
+                                 Mantel-Haenszel Chi-Square     1      0.4766    0.4900
+                                 Phi Coefficient                       0.0694
+                                 Contingency Coefficient               0.0692
+                                 Cramer's V                            0.0694
+
+                                           Fisher's Exact Test
+                                           ----------------------------------
+                                           Cell (1,1) Frequency (F)        48
+                                           Left-sided Pr <= F          0.8275
+                                           Right-sided Pr >= F         0.3262
+
+                                           Table Probability (P)       0.1537
+                                           Two-sided Pr <= P           0.6185
+
+
+                                             Odds Ratio and Relative Risks
+
+                           Statistic                        Value       95% Confidence Limits
+                           ------------------------------------------------------------------
+                           Odds Ratio                      1.4076        0.5346        3.7064
+                           Relative Risk (Column 1)        1.1600        0.7436        1.8094
+                           Relative Risk (Column 2)        0.8241        0.4871        1.3942
+
+                                                   Sample Size = 100
+
+
+                                                  Table of SDB by INS
+
+                                          SDB       INS
+
+                                          Frequency|
+                                          Percent  |
+                                          Row Pct  |
+                                          Col Pct  |       0|       1|  Total
+                                          ---------+--------+--------+
+                                                 0 |     53 |     36 |     89
+                                                   |  53.00 |  36.00 |  89.00
+                                                   |  59.55 |  40.45 |
+                                                   |  89.83 |  87.80 |
+                                          ---------+--------+--------+
+                                                 1 |      6 |      5 |     11
+                                                   |   6.00 |   5.00 |  11.00
+                                                   |  54.55 |  45.45 |
+                                                   |  10.17 |  12.20 |
+                                          ---------+--------+--------+
+                                          Total          59       41      100
+                                                      59.00    41.00   100.00
+
+                                           Statistics for Table of SDB by INS
+
+                                 Statistic                     DF       Value      Prob
+                                 ------------------------------------------------------
+                                 Chi-Square                     1      0.1014    0.7502
+                                 Likelihood Ratio Chi-Square    1      0.1005    0.7512
+                                 Continuity Adj. Chi-Square     1      0.0000    1.0000
+                                 Mantel-Haenszel Chi-Square     1      0.1004    0.7514
+                                 Phi Coefficient                       0.0318
+                                 Contingency Coefficient               0.0318
+                                 Cramer's V                            0.0318
+
+            WARNING: 25% of the cells have expected counts less than 5. Chi-Square may not be a valid test.
+
+                                           Fisher's Exact Test
+                                           ----------------------------------
+                                           Cell (1,1) Frequency (F)        53
+                                           Left-sided Pr <= F          0.7422
+                                           Right-sided Pr >= F         0.4962
+
+                                           Table Probability (P)       0.2384
+                                           Two-sided Pr <= P           0.7561
+
+
+                                             Odds Ratio and Relative Risks
+
+                           Statistic                        Value       95% Confidence Limits
+                           ------------------------------------------------------------------
+                           Odds Ratio                      1.2269        0.3480        4.3254
+                           Relative Risk (Column 1)        1.0918        0.6199        1.9228
+                           Relative Risk (Column 2)        0.8899        0.4443        1.7825
+
+                                                   Sample Size = 100
+
+
+                                                 Table of MOVED by INS
+
+                                          MOVED     INS
+
+                                          Frequency|
+                                          Percent  |
+                                          Row Pct  |
+                                          Col Pct  |       0|       1|  Total
+                                          ---------+--------+--------+
+                                                 0 |     51 |     36 |     87
+                                                   |  51.00 |  36.00 |  87.00
+                                                   |  58.62 |  41.38 |
+                                                   |  86.44 |  87.80 |
+                                          ---------+--------+--------+
+                                                 1 |      8 |      5 |     13
+                                                   |   8.00 |   5.00 |  13.00
+                                                   |  61.54 |  38.46 |
+                                                   |  13.56 |  12.20 |
+                                          ---------+--------+--------+
+                                          Total          59       41      100
+                                                      59.00    41.00   100.00
+
+                                          Statistics for Table of MOVED by INS
+
+                                 Statistic                     DF       Value      Prob
+                                 ------------------------------------------------------
+                                 Chi-Square                     1      0.0398    0.8419
+                                 Likelihood Ratio Chi-Square    1      0.0400    0.8414
+                                 Continuity Adj. Chi-Square     1      0.0000    1.0000
+                                 Mantel-Haenszel Chi-Square     1      0.0394    0.8426
+                                 Phi Coefficient                      -0.0200
+                                 Contingency Coefficient               0.0199
+                                 Cramer's V                           -0.0200
+
+                                           Fisher's Exact Test
+                                           ----------------------------------
+                                           Cell (1,1) Frequency (F)        51
+                                           Left-sided Pr <= F          0.5462
+                                           Right-sided Pr >= F         0.6875
+
+                                           Table Probability (P)       0.2337
+                                           Two-sided Pr <= P           1.0000
+
+
+                                             Odds Ratio and Relative Risks
+
+                           Statistic                        Value       95% Confidence Limits
+                           ------------------------------------------------------------------
+                           Odds Ratio                      0.8854        0.2677        2.9281
+                           Relative Risk (Column 1)        0.9526        0.5986        1.5159
+                           Relative Risk (Column 2)        1.0759        0.5176        2.2362
+
+                                                   Sample Size = 100
+
+
+                                                 Table of INAREA by INS
+
+                                          INAREA     INS
+
+                                          Frequency|
+                                          Percent  |
+                                          Row Pct  |
+                                          Col Pct  |       0|       1|  Total
+                                          ---------+--------+--------+
+                                                 0 |      7 |     11 |     18
+                                                   |   7.00 |  11.00 |  18.00
+                                                   |  38.89 |  61.11 |
+                                                   |  11.86 |  26.83 |
+                                          ---------+--------+--------+
+                                                 1 |     52 |     30 |     82
+                                                   |  52.00 |  30.00 |  82.00
+                                                   |  63.41 |  36.59 |
+                                                   |  88.14 |  73.17 |
+                                          ---------+--------+--------+
+                                          Total          59       41      100
+                                                      59.00    41.00   100.00
+
+                                         Statistics for Table of INAREA by INS
+
+                                 Statistic                     DF       Value      Prob
+                                 ------------------------------------------------------
+                                 Chi-Square                     1      3.6702    0.0554
+                                 Likelihood Ratio Chi-Square    1      3.6140    0.0573
+                                 Continuity Adj. Chi-Square     1      2.7264    0.0987
+                                 Mantel-Haenszel Chi-Square     1      3.6335    0.0566
+                                 Phi Coefficient                      -0.1916
+                                 Contingency Coefficient               0.1882
+                                 Cramer's V                           -0.1916
+
+                                           Fisher's Exact Test
+                                           ----------------------------------
+                                           Cell (1,1) Frequency (F)         7
+                                           Left-sided Pr <= F          0.0502
+                                           Right-sided Pr >= F         0.9849
+
+                                           Table Probability (P)       0.0351
+                                           Two-sided Pr <= P           0.0674
+
+
+                                             Odds Ratio and Relative Risks
+
+                           Statistic                        Value       95% Confidence Limits
+                           ------------------------------------------------------------------
+                           Odds Ratio                      0.3671        0.1286        1.0479
+                           Relative Risk (Column 1)        0.6132        0.3359        1.1196
+                           Relative Risk (Column 2)        1.6704        1.0483        2.6615
+
+                                                   Sample Size = 100
+
+
+                                                  Table of INV by INS
+
+                                          INV       INS
+
+                                          Frequency|
+                                          Percent  |
+                                          Row Pct  |
+                                          Col Pct  |       0|       1|  Total
+                                          ---------+--------+--------+
+                                                 0 |     41 |     29 |     70
+                                                   |  41.00 |  29.00 |  70.00
+                                                   |  58.57 |  41.43 |
+                                                   |  69.49 |  70.73 |
+                                          ---------+--------+--------+
+                                                 1 |     18 |     12 |     30
+                                                   |  18.00 |  12.00 |  30.00
+                                                   |  60.00 |  40.00 |
+                                                   |  30.51 |  29.27 |
+                                          ---------+--------+--------+
+                                          Total          59       41      100
+                                                      59.00    41.00   100.00
+
+                                           Statistics for Table of INV by INS
+
+                                 Statistic                     DF       Value      Prob
+                                 ------------------------------------------------------
+                                 Chi-Square                     1      0.0177    0.8941
+                                 Likelihood Ratio Chi-Square    1      0.0177    0.8940
+                                 Continuity Adj. Chi-Square     1      0.0000    1.0000
+                                 Mantel-Haenszel Chi-Square     1      0.0175    0.8946
+                                 Phi Coefficient                      -0.0133
+                                 Contingency Coefficient               0.0133
+                                 Cramer's V                           -0.0133
+
+                                           Fisher's Exact Test
+                                           ----------------------------------
+                                           Cell (1,1) Frequency (F)        41
+                                           Left-sided Pr <= F          0.5374
+                                           Right-sided Pr >= F         0.6367
+
+                                           Table Probability (P)       0.1741
+                                           Two-sided Pr <= P           1.0000
+
+
+                                             Odds Ratio and Relative Risks
+
+                           Statistic                        Value       95% Confidence Limits
+                           ------------------------------------------------------------------
+                           Odds Ratio                      0.9425        0.3942        2.2533
+                           Relative Risk (Column 1)        0.9762        0.6863        1.3886
+                           Relative Risk (Column 2)        1.0357        0.6162        1.7409
+
+                                                   Sample Size = 100
+
+
+                                                   Table of CC by INS
+
+                                          CC        INS
+
+                                          Frequency|
+                                          Percent  |
+                                          Row Pct  |
+                                          Col Pct  |       0|       1|  Total
+                                          ---------+--------+--------+
+                                                 0 |     25 |     21 |     46
+                                                   |  25.00 |  21.00 |  46.00
+                                                   |  54.35 |  45.65 |
+                                                   |  42.37 |  51.22 |
+                                          ---------+--------+--------+
+                                                 1 |     34 |     20 |     54
+                                                   |  34.00 |  20.00 |  54.00
+                                                   |  62.96 |  37.04 |
+                                                   |  57.63 |  48.78 |
+                                          ---------+--------+--------+
+                                          Total          59       41      100
+                                                      59.00    41.00   100.00
+
+                                           Statistics for Table of CC by INS
+
+                                 Statistic                     DF       Value      Prob
+                                 ------------------------------------------------------
+                                 Chi-Square                     1      0.7621    0.3827
+                                 Likelihood Ratio Chi-Square    1      0.7620    0.3827
+                                 Continuity Adj. Chi-Square     1      0.4476    0.5035
+                                 Mantel-Haenszel Chi-Square     1      0.7545    0.3850
+                                 Phi Coefficient                      -0.0873
+                                 Contingency Coefficient               0.0870
+                                 Cramer's V                           -0.0873
+
+                                           Fisher's Exact Test
+                                           ----------------------------------
+                                           Cell (1,1) Frequency (F)        25
+                                           Left-sided Pr <= F          0.2517
+                                           Right-sided Pr >= F         0.8592
+
+                                           Table Probability (P)       0.1109
+                                           Two-sided Pr <= P           0.4196
+
+
+                                             Odds Ratio and Relative Risks
+
+                           Statistic                        Value       95% Confidence Limits
+                           ------------------------------------------------------------------
+                           Odds Ratio                      0.7003        0.3143        1.5601
+                           Relative Risk (Column 1)        0.8632        0.6177        1.2062
+                           Relative Risk (Column 2)        1.2326        0.7708        1.9710
+
+                                                   Sample Size = 100
+
+
+                                                 Table of HMOWN by INS
+
+                                          HMOWN     INS
+
+                                          Frequency|
+                                          Percent  |
+                                          Row Pct  |
+                                          Col Pct  |       0|       1|  Total
+                                          ---------+--------+--------+
+                                                 0 |     27 |     14 |     41
+                                                   |  27.00 |  14.00 |  41.00
+                                                   |  65.85 |  34.15 |
+                                                   |  45.76 |  34.15 |
+                                          ---------+--------+--------+
+                                                 1 |     32 |     27 |     59
+                                                   |  32.00 |  27.00 |  59.00
+                                                   |  54.24 |  45.76 |
+                                                   |  54.24 |  65.85 |
+                                          ---------+--------+--------+
+                                          Total          59       41      100
+                                                      59.00    41.00   100.00
+
+                                          Statistics for Table of HMOWN by INS
+
+                                 Statistic                     DF       Value      Prob
+                                 ------------------------------------------------------
+                                 Chi-Square                     1      1.3494    0.2454
+                                 Likelihood Ratio Chi-Square    1      1.3605    0.2435
+                                 Continuity Adj. Chi-Square     1      0.9119    0.3396
+                                 Mantel-Haenszel Chi-Square     1      1.3359    0.2478
+                                 Phi Coefficient                       0.1162
+                                 Contingency Coefficient               0.1154
+                                 Cramer's V                            0.1162
+
+                                           Fisher's Exact Test
+                                           ----------------------------------
+                                           Cell (1,1) Frequency (F)        27
+                                           Left-sided Pr <= F          0.9149
+                                           Right-sided Pr >= F         0.1699
+
+                                           Table Probability (P)       0.0848
+                                           Two-sided Pr <= P           0.3030
+
+
+                                             Odds Ratio and Relative Risks
+
+                           Statistic                        Value       95% Confidence Limits
+                           ------------------------------------------------------------------
+                           Odds Ratio                      1.6272        0.7138        3.7095
+                           Relative Risk (Column 1)        1.2142        0.8801        1.6750
+                           Relative Risk (Column 2)        0.7462        0.4491        1.2398
+
+                                                   Sample Size = 100
+
+                                                   The Jenner System               17:57 Friday, December 18, 2026     2
+
+             Obs    Table                 Statistic                     DF           Value            Prob
+
+               1    Table ATM * INS       Mantel-Haenszel Chi-Square     1          8.9026          0.0028
+               2    Table IRA * INS       Mantel-Haenszel Chi-Square     1          6.1687          0.0130
+               3    Table INAREA * INS    Mantel-Haenszel Chi-Square     1          3.6335          0.0566
+               4    Table CD * INS        Mantel-Haenszel Chi-Square     1          1.9033          0.1677
+               5    Table LOC * INS       Mantel-Haenszel Chi-Square     1          0.9110          0.3398
+               6    Table DDA * INS       Mantel-Haenszel Chi-Square     1          0.6685          0.4136
+               7    Table SAV * INS       Mantel-Haenszel Chi-Square     1          0.5323          0.4656
+               8    Table MM * INS        Mantel-Haenszel Chi-Square     1          0.4766          0.4900
+               9    Table MTG * INS       Mantel-Haenszel Chi-Square     1          0.4766          0.4900
+              10    Table NSF * INS       Mantel-Haenszel Chi-Square     1          0.1624          0.6869
+              11    Table SDB * INS       Mantel-Haenszel Chi-Square     1          0.1004          0.7514
+              12    Table DIRDEP * INS    Mantel-Haenszel Chi-Square     1          0.0468          0.8288
+              13    Table ILS * INS       Mantel-Haenszel Chi-Square     1          0.0436          0.8346
+              14    Table MOVED * INS     Mantel-Haenszel Chi-Square     1          0.0394          0.8426
+
+                                                   The Jenner System               17:57 Friday, December 18, 2026     3
+
+           Obs    Table                 Statistic            Value         LowerCL         UpperCL         OR
+
+             1    Table IRA * INS       Odds Ratio          4.4355          1.2832         15.3315    4.43548
+             2    Table ATM * INS       Odds Ratio          0.2681          0.1110          0.6472    3.73016
+             3    Table INAREA * INS    Odds Ratio          0.3671          0.1286          1.0479    2.72381
+             4    Table LOC * INS       Odds Ratio          0.4530          0.0867          2.3655    2.20755
+             5    Table CD * INS        Odds Ratio          2.0565          0.7332          5.7677    2.05645
+             6    Table HMOWN * INS     Odds Ratio          1.6272          0.7138          3.7095    1.62723
+             7    Table DDA * INS       Odds Ratio          0.6830          0.2744          1.7000    1.46419
+             8    Table CC * INS        Odds Ratio          0.7003          0.3143          1.5601    1.42800
+             9    Table MM * INS        Odds Ratio          1.4076          0.5346          3.7064    1.40762
+            10    Table MTG * INS       Odds Ratio          1.4076          0.5346          3.7064    1.40762
+            11    Table SAV * INS       Odds Ratio          1.3518          0.6034          3.0282    1.35178
+            12    Table NSF * INS       Odds Ratio          1.2735          0.3946          4.1097    1.27347
+            13    Table SDB * INS       Odds Ratio          1.2269          0.3480          4.3254    1.22685
+            14    Table ILS * INS       Odds Ratio          0.8526          0.1921          3.7844    1.17284
+            15    Table MOVED * INS     Odds Ratio          0.8854          0.2677          2.9281    1.12941
+            16    Table DIRDEP * INS    Odds Ratio          0.9059          0.3715          2.2092    1.10390
+            17    Table INV * INS       Odds Ratio          0.9425          0.3942          2.2533    1.06098
+

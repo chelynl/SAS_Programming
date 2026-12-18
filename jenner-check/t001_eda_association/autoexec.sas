@@ -1,0 +1,40 @@
+/* cap input rows for the captured run */
+options obs=100;
+
+/* stand-in for the course dataset hw.insurance_t (bank customers, INS = bought the annuity) */
+libname hw ".";
+data hw.insurance_t;
+	call streaminit(2024);
+	do i = 1 to 100;
+		z = rand('uniform');
+		INS = (rand('uniform') < 0.25 + 0.3*(z > 0.6));
+		DDA = (rand('uniform') < 0.8 - 0.2*INS);
+		DIRDEP = (rand('uniform') < 0.3);
+		NSF = (rand('uniform') < 0.1 + 0.1*INS);
+		SAV = (rand('uniform') < 0.4);
+		ATM = (rand('uniform') < 0.7);
+		CD = (rand('uniform') < 0.15 + 0.1*INS);
+		IRA = (rand('uniform') < 0.1 + 0.2*INS);
+		LOC = (rand('uniform') < 0.1);
+		ILS = (rand('uniform') < 0.08 + 0.05*INS);
+		MM = (rand('uniform') < 0.12 + 0.15*INS);
+		MTG = (rand('uniform') < 0.2);
+		SDB = (rand('uniform') < 0.15);
+		MOVED = (rand('uniform') < 0.1);
+		INAREA = (rand('uniform') < 0.85);
+		INV = (rand('uniform') < 0.4); CC = (rand('uniform') < 0.5); HMOWN = (rand('uniform') < 0.6);
+		CASHBK = floor(rand('uniform')*3); MMCRED = floor(rand('uniform')*4); CCPURC = floor(rand('uniform')*5);
+		RES = substr('RUS',floor(rand('uniform')*3)+1,1);
+		BRANCH = 'B' || put(floor(rand('uniform')*5)+1,1.);
+		ACCTAGE = 1 + 20*rand('uniform'); DDABAL = 100 + 900*rand('uniform') + 300*INS; DEP = 1+floor(6*rand('uniform'));
+		DEPAMT = 50+500*rand('uniform'); CHECKS = 1+floor(15*rand('uniform')); NSFAMT = 1+floor(4*rand('uniform'));
+		PHONE = 1+floor(3*rand('uniform')); TELLER = 1+floor(9*rand('uniform')); SAVBAL = 10+700*rand('uniform');
+		ATMAMT = 20+300*rand('uniform'); POSAMT = 5+200*rand('uniform'); CDBAL = 100+800*rand('uniform');
+		IRABAL = 10+500*rand('uniform'); LOCBAL = 1+90*rand('uniform'); INVBAL = 5+400*rand('uniform');
+		ILSBAL = 2+60*rand('uniform'); MMBAL = 10+600*rand('uniform'); MTGBAL = 100+900*rand('uniform');
+		CCBAL = 5+300*rand('uniform'); INCOME = 20+80*rand('uniform'); LORES = 1+25*rand('uniform');
+		HMVAL = 50+150*rand('uniform'); AGE = 20+60*rand('uniform'); CRSCORE = 500+300*rand('uniform');
+		drop i z;
+		output;
+	end;
+run;

@@ -1,0 +1,140 @@
+1          /* cap input rows for the captured run */
+2          options obs=100;
+NOTE: Option OBS changed to 100.
+3
+4          /* stand-in for the course datasets hw2.insurance_t_bin / hw2.insurance_t_bin_FINALMODEL / hw2.insurance_v_bin
+5             (the bank's binned insurance data): every predictor is categorical, as the script's header comment describes */
+6          libname hw2 ".";
+NOTE: Libref HW2 was successfully assigned as follows:
+      Engine:        PARQUET
+      Physical Name: /tmp/work/r_ba97f2ca7a0a4a9384adcb38cafe5175
+7          %macro mk(ds, n, seed);
+8          data &ds;
+9          	call streaminit(&seed);
+10         	do i = 1 to &n;
+11         		INS = (rand('uniform') < 0.40);
+12         		DDA = (rand('uniform') < 0.65 - 0.15*INS);
+13         		NSF = (rand('uniform') < 0.40 + 0.10*INS);
+14         		IRA = (rand('uniform') < 0.35 + 0.20*INS);
+15         		ILS = (rand('uniform') < 0.45);
+16         		MM  = (rand('uniform') < 0.35 + 0.15*INS);
+17         		BRANCH = 'B' || put(1 + floor(rand('uniform')*2), 1.);
+18         		DDABAL_BIN = 'D' || put(1 + (rand('uniform') < 0.4 + 0.3*INS), 1.);
+19         		CHECKS_BIN = 'C' || put(1 + (rand('uniform') < 0.5), 1.);
+20         		TELLER_BIN = 'T' || put(1 + (rand('uniform') < 0.5), 1.);
+21         		SAVBAL_BIN = 'S' || put(1 + (rand('uniform') < 0.4 + 0.2*INS), 1.);
+22         		ATMAMT_BIN = 'A' || put(1 + (rand('uniform') < 0.5), 1.);
+23         		CDBAL_BIN  = 'K' || put(1 + (rand('uniform') < 0.3 + 0.1*INS), 1.);
+24         		INV = (rand('uniform') < 0.5);
+25         		CC  = (rand('uniform') < 0.5);
+26         		if rand('uniform') < 0.15 then INV = .;
+27         		if rand('uniform') < 0.15 then CC = .;
+28         		INV_BIN = put(INV, 4.); if INV = . then INV_BIN = 'MISS';
+29         		CC_BIN  = put(CC, 4.);  if CC = . then CC_BIN = 'MISS';
+30         		HMOWN = (rand('uniform') < 0.6); CCPURC = floor(rand('uniform')*3);
+31         		drop i;
+32         		output;
+33         	end;
+34         run;
+35         %mend;
+36         %mk(hw2.insurance_t_bin_FINALMODEL, 100, 11);
+
+NOTE: The data set HW2.INSURANCE_T_BIN_FINALMODEL has 100 observations and 19 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+37         %mk(hw2.insurance_v_bin, 100, 12);
+
+NOTE: The data set HW2.INSURANCE_V_BIN has 100 observations and 19 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+38
+39         /* the imputation step reads the binned table, so expose the stand-in under that name */
+40         data hw2.insurance_t_bin; set hw2.insurance_t_bin_FINALMODEL; run;
+
+NOTE: There were 100 observations read from the data set HW2.INSURANCE_T_BIN_FINALMODEL.
+NOTE: The data set HW2.INSURANCE_T_BIN has 100 observations and 19 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.01 seconds
+      cpu time            0.01 seconds
+      
+
+41
+42         /* Logistic Regression Homework 2: Variable Selection and Model Building */
+43
+44         /* Homework 1 uncovered significant and potentially helpful variables. Bank has now strategically
+45         binned ALL variables so all variables now can be treated as categorical variables. Imputation is much
+46         easier now since we can create a "missing" level for each variable. This also takes care of the assumptions
+47         since they only apply to continuous variables, which we no longer have. */
+48
+49         /* See which variables have missing values */
+50         proc format;
+51         	value $missfmt ' '='Missing' other='Not Missing';
+52         	value missfmt .='Missing' other='Not Missing';
+53         run;
+NOTE: Format $MISSFMT has been output.
+NOTE: Format MISSFMT has been output.
+NOTE: PROCEDURE FORMAT used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+54
+55         proc freq data=hw2.insurance_t_bin;
+56         	format _CHAR_ $missfmt.;
+57         	tables _CHAR_ / missing missprint nocum nopercent;
+58         	format _NUMERIC_ missfmt.;
+59         	tables _NUMERIC_ / missing missprint nocum nopercent;
+60         run;
+NOTE: There were 100 observations read from the data set HW2.INSURANCE_T_BIN.
+NOTE: PROCEDURE FREQ used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+61
+62         /* Variables with missing values: HMOWN, CCPURC, CC, INV */
+63         /* Impute missing values with "MISS" */
+64         data insurance_t_bin;
+65         	set hw2.insurance_t_bin;
+66
+67         	HMOWN_BIN = put(HMOWN, 4.);
+68         	if HMOWN_BIN = . then HMOWN_BIN = 'MISS';
+69
+70         	CC_BIN = put(CC, 4.);
+71         	if CC_BIN = . then CC_BIN = 'MISS';
+72
+73         	CCPURC_BIN = put(CCPURC, 4.);
+74         	if CCPURC_BIN = . then CCPURC_BIN = 'MISS';
+75
+76         	INV_BIN = put(INV, 4.);
+77         	if INV_BIN = . then INV_BIN = 'MISS';
+78
+79         run;
+NOTE: Character values have been converted to numeric values at the places given by: (Line):(Column).
+      68:5   71:5   74:5   77:5
+
+NOTE: There were 100 observations read from the data set HW2.INSURANCE_T_BIN.
+NOTE: The data set WORK.INSURANCE_T_BIN has 100 observations and 21 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.01 seconds
+      cpu time            0.01 seconds
+      
+
+80
+81         * Verify changes with proc freq;
+82         proc freq data = insurance_t_bin;
+83         	table HMOWN_BIN CC_BIN CCPURC_BIN INV_BIN;
+84         run;
+NOTE: There were 100 observations read from the data set WORK.INSURANCE_T_BIN.
+NOTE: PROCEDURE FREQ used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+85         quit;

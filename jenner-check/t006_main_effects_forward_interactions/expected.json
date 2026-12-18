@@ -1,0 +1,20 @@
+{
+  "_captured_at": "2026-12-18T17:57:52.727399Z",
+  "_captured_run_id": "r_c6cd9ea1184f4dcab5ba6e80c397b9fa",
+  "status": "ok",
+  "exit_code": 0,
+  "log_contains": [
+    "NOTE: The data set HW2.INSURANCE_T_BIN_FINALMODEL has 100 observations and 19 variables.",
+    "NOTE: The data set HW2.INSURANCE_V_BIN has 100 observations and 19 variables.",
+    "NOTE: There were 100 observations read from the data set HW2.INSURANCE_T_BIN_FINALMODEL.",
+    "NOTE: The data set WORK.INSURANCE_T_BIN has 100 observations and 19 variables."
+  ],
+  "log_does_not_contain": [
+    "ERROR:",
+    "[JENNER-ERROR"
+  ],
+  "diagnostics": {
+    "parse_warnings": [],
+    "runtime_warnings": []
+  }
+}

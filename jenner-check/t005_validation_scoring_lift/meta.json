@@ -1,0 +1,8 @@
+{
+  "bundle": "t005_validation_scoring_lift",
+  "source_file": "Model_Assessment_and_Prediction.sas",
+  "source_lines": "62-124",
+  "source_blob_sha": "0012c9db94d929477546cb05afb741379faa235d",
+  "source_commit": "8aef92b24456a8b838a73a2fbb45efc113ae0e68",
+  "notes": "Validation clean-up, SCORE statement, 0.3 cutoff classification table and PROC SGPLOT lift chart. Data: stand-ins for the training and validation tables in autoexec.sas. Script is lines 62-124 of the original, unedited."
+}
