@@ -1,0 +1,20 @@
+{
+  "_captured_at": "2026-12-18T17:57:40.588935Z",
+  "_captured_run_id": "r_1e5dca38c21d412d88edceb4d97ae8bd",
+  "status": "ok",
+  "exit_code": 0,
+  "log_contains": [
+    "NOTE: The data set HW.INSURANCE_T has 100 observations and 47 variables.",
+    "NOTE: There were 100 observations read from the data set HW.INSURANCE_T.",
+    "NOTE: PROCEDURE FREQ used (Total process time):",
+    "NOTE: There were 100 observations read from the data set WORK.MH_B."
+  ],
+  "log_does_not_contain": [
+    "ERROR:",
+    "[JENNER-ERROR"
+  ],
+  "diagnostics": {
+    "parse_warnings": [],
+    "runtime_warnings": []
+  }
+}

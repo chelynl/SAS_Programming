@@ -1,0 +1,230 @@
+                                        Interaction Model for Insurance Product                                        1
+                                                                                   17:57 Friday, December 18, 2026
+
+                                                 The LOGISTIC Procedure
+                                                   Model Information                    
+
+                               Data Set                   HW2.INSURANCE_T_BIN_FINALMODEL
+                               Response Variable          INS                           
+                               Number of Response Levels  2                             
+                               Model                      binary logit                  
+                               Optimization Technique     Fisher's scoring              
+
+                                         Number of Observations Read       100
+                                         Number of Observations Used       100
+
+                                                    Response Profile            
+                                             Probability modeled is INS='1'     
+
+                                        Ordered Value  INS       Total Frequency
+                                        -------------  --------  ---------------
+                                                    1  0                      64
+                                                    2  1                      36
+
+                                                Class Level Information         
+
+                                                               Design Variables
+                                        Class       Value                       
+                                        ----------  --------  --------  --------
+                                        DDA         0                1          
+                                                    1                0          
+                                        NSF         0                1          
+                                                    1                0          
+                                        IRA         0                1          
+                                                    1                0          
+                                        ILS         0                1          
+                                                    1                0          
+                                        MM          0                1          
+                                                    1                0          
+                                        BRANCH      B1               1          
+                                                    B2               0          
+                                        DDABAL_BIN  D1               1          
+                                                    D2               0          
+                                        CHECKS_BIN  C1               1          
+                                                    C2               0          
+                                        TELLER_BIN  T1               1          
+                                                    T2               0          
+                                        SAVBAL_BIN  S1               1          
+                                                    S2               0          
+                                        ATMAMT_BIN  A1               1          
+                                                    A2               0          
+                                        CDBAL_BIN   K1               1          
+                                                    K2               0          
+                                        INV_BIN     0                1         0
+                                                    1                0         1
+                                                    MISS             0         0
+                                        CC_BIN      0                1         0
+                                                    1                0         1
+                                                    MISS             0         0
+
+                                               Model Convergence Status           
+
+                                     Convergence criterion (GCONV=1E-8) satisfied.
+
+                                                 Model Fit Statistics                
+
+                                  Criterion  Intercept Only  Intercept and Covariates
+                                  ---------  --------------  ------------------------
+                                  AIC               132.684                   132.064
+                                  SC                135.289                   184.167
+                                  -2 Log L          130.684                    92.064
+
+                                         Testing Global Null Hypothesis: BETA=0      
+
+                                   Test              Chi-Square        DF  Pr > ChiSq
+                                   ----------------  ----------  --------  ----------
+                                   Likelihood Ratio     38.6197        19      0.0049
+                                   Score                31.0921        19      0.0394
+                                   Wald                 20.9525        19      0.3394
+
+                                                      Joint Tests                        
+
+                              Effect                      DF  Wald Chi-Square  Pr > ChiSq
+                              --------------------  --------  ---------------  ----------
+                              DDA                          1           0.0459      0.8304
+                              NSF                          1           2.0517      0.1520
+                              IRA                          1           1.1007      0.2941
+                              ILS                          1           2.5582      0.1097
+                              MM                           1           0.0004      0.9849
+                              BRANCH                       1           0.0012      0.9720
+                              DDABAL_BIN                   1           0.0030      0.9563
+                              CHECKS_BIN                   1           1.4825      0.2234
+                              TELLER_BIN                   1           0.8160      0.3663
+                              SAVBAL_BIN                   1           4.2766      0.0386
+                              ATMAMT_BIN                   1           1.3660      0.2425
+                              CDBAL_BIN                    1           0.6282      0.4280
+                              INV_BIN                      2           5.0712      0.0792
+                              CC_BIN                       2           0.6435      0.7249
+                              DDA*IRA                      1           1.2230      0.2688
+                              MM*DDABAL_BIN                1           3.7524      0.0527
+                              DDABAL_BIN*SAVBAL_BI         1           0.2655      0.6064
+
+NOTE: Under full-rank parameterizations, Type 3 effect tests are replaced by joint tests. The joint test for an effect  
+is a test that all the parameters associated with that effect are zero. Such joint tests might not be equivalent to Type
+3 effect tests under GLM parameterization.                                                                              
+
+                                       Analysis of Maximum Likelihood Estimates                            
+
+            Parameter                             DF  Estimate  Standard Error  Wald Chi-Square  Pr > ChiSq
+            --------------------  --------  --------  --------  --------------  ---------------  ----------
+            Intercept                              1    0.3824          1.4502           0.0695      0.7920
+            DDA                   0                1   -0.2095          0.9783           0.0459      0.8304
+            NSF                   0                1   -0.8378          0.5849           2.0517      0.1520
+            IRA                   0                1   -0.9152          0.8723           1.1007      0.2941
+            ILS                   0                1   -0.9672          0.6047           2.5582      0.1097
+            MM                    0                1    0.0148          0.7799           0.0004      0.9849
+            BRANCH                B1               1   -0.0196          0.5588           0.0012      0.9720
+            DDABAL_BIN            D1               1   -0.0527          0.9609           0.0030      0.9563
+            CHECKS_BIN            C1               1    0.7351          0.6037           1.4825      0.2234
+            TELLER_BIN            T1               1   -0.5062          0.5604           0.8160      0.3663
+            SAVBAL_BIN            S1               1   -1.7267          0.8350           4.2766      0.0386
+            ATMAMT_BIN            A1               1    0.7321          0.6264           1.3660      0.2425
+            CDBAL_BIN             K1               1   -0.4577          0.5775           0.6282      0.4280
+            INV_BIN               0                1    1.9081          1.0415           3.3565      0.0669
+            INV_BIN               1                1    0.5814          0.9517           0.3732      0.5413
+            CC_BIN                0                1    0.6376          0.7959           0.6416      0.4231
+            CC_BIN                1                1    0.3873          0.7564           0.2622      0.6086
+            DDA*IRA               0 0              1    1.4237          1.2874           1.2230      0.2688
+            MM*DDABAL_BIN         0 D1             1   -2.3490          1.2127           3.7524      0.0527
+            DDABAL_BIN*SAVBAL_BI  D1 S1            1   -0.6745          1.3090           0.2655      0.6064
+
+                                                 Odds Ratio Estimates                      
+
+                                                                 95% Wald Confidence Limits
+                            Effect               Point Estimate                            
+                            -------------------  --------------  ------------  ------------
+                            NSF 0 vs 1                    0.433         0.137         1.361
+                            ILS 0 vs 1                    0.380         0.116         1.244
+                            BRANCH B1 vs B2               0.981         0.328         2.932
+                            CHECKS_BIN C1 vs C2           2.086         0.639         6.810
+                            TELLER_BIN T1 vs T2           0.603         0.201         1.808
+                            ATMAMT_BIN A1 vs A2           2.079         0.609         7.097
+                            CDBAL_BIN K1 vs K2            0.633         0.204         1.962
+                            INV_BIN 0 vs MISS             6.740         0.875        51.905
+                            INV_BIN 1 vs MISS             1.789         0.277        11.549
+                            CC_BIN 0 vs MISS              1.892         0.398         9.003
+                            CC_BIN 1 vs MISS              1.473         0.334         6.487
+
+                             Association of Predicted Probabilities and Observed Responses
+
+                             Percent Concordant      83.9  Somers' D     0.677
+                             Percent Discordant      16.1  Gamma         0.677
+                             Percent Tied             0.0  Tau-a         0.315
+                             Pairs                   2304  c             0.839
+
+                            Parameter Estimates and Profile-Likelihood Confidence Intervals
+
+                                                                      95% Confidence Limits
+                            Parameter                       Estimate                       
+                            --------------------  --------  --------  ----------  ---------
+                            Intercept                         0.3824     -2.5867     3.2250
+                            DDA                   0          -0.2095     -2.2063     1.6999
+                            NSF                   0          -0.8378     -2.0225     0.2947
+                            IRA                   0          -0.9152     -2.7197     0.7457
+                            ILS                   0          -0.9672     -2.2002     0.1962
+                            MM                    0           0.0148     -1.5230     1.5736
+                            BRANCH                B1         -0.0196     -1.1315     1.0819
+                            DDABAL_BIN            D1         -0.0527     -1.9624     1.8566
+                            CHECKS_BIN            C1          0.7351     -0.4255     1.9690
+                            TELLER_BIN            T1         -0.5062     -1.6497     0.5738
+                            SAVBAL_BIN            S1         -1.7267     -3.4748    -0.1576
+                            ATMAMT_BIN            A1          0.7321     -0.4671     2.0229
+                            CDBAL_BIN             K1         -0.4577     -1.6137     0.6770
+                            INV_BIN               0           1.9081     -0.0161     4.1504
+                            INV_BIN               1           0.5814     -1.2513     2.5629
+                            CC_BIN                0           0.6376     -0.8997     2.2585
+                            CC_BIN                1           0.3873     -1.0824     1.9207
+                            DDA*IRA               0 0         1.4237     -1.0386     4.0888
+                            MM*DDABAL_BIN         0 D1       -2.3490     -4.8542    -0.0430
+                            DDABAL_BIN*SAVBAL_BI  D1 S1      -0.6745     -3.3787     1.8554
+
+                            Odds Ratio Estimates and Profile-Likelihood Confidence Intervals
+
+                                                                     95% Confidence Limits
+                            Effect                   Unit  Estimate                       
+                            -------------------  --------  --------  ----------  ---------
+                            NSF 0 vs 1             1.0000     0.433       0.132      1.343
+                            ILS 0 vs 1             1.0000     0.380       0.111      1.217
+                            BRANCH B1 vs B2        1.0000     0.981       0.323      2.950
+                            CHECKS_BIN C1 vs C2    1.0000     2.086       0.653      7.164
+                            TELLER_BIN T1 vs T2    1.0000     0.603       0.192      1.775
+                            ATMAMT_BIN A1 vs A2    1.0000     2.079       0.627      7.560
+                            CDBAL_BIN K1 vs K2     1.0000     0.633       0.199      1.968
+                            INV_BIN 0 vs MISS      1.0000     6.740       0.984     63.462
+                            INV_BIN 1 vs MISS      1.0000     1.789       0.286     12.974
+                            CC_BIN 0 vs MISS       1.0000     1.892       0.407      9.569
+                            CC_BIN 1 vs MISS       1.0000     1.473       0.339      6.826
+
+                                                                  Fit Statistics for SCORE Data                                                                  
+
+Data Set              Total Frequency  Log Likelihood  Error Rate       AIC      AICC       BIC        SC  R-Square  Max-Rescaled R-Square       AUC  Brier Score
+--------------------  ---------------  --------------  ----------  --------  --------  --------  --------  --------  ---------------------  --------  -----------
+WORK.INSURANCE_V_BIN              100        -66.3042      0.3100  172.6084  183.2413  224.7118  224.7118  0.048577               0.064996  0.740969     0.224102
+
+                                        Interaction Model for Insurance Product                                        2
+                                                                                   17:57 Friday, December 18, 2026
+
+                                                   The FREQ Procedure
+
+                                               Table of INS by Pred_class
+
+                                          INS       Pred_class
+
+                                          Frequency|
+                                          Percent  |
+                                          Row Pct  |
+                                          Col Pct  |       0|       1|  Total
+                                          ---------+--------+--------+
+                                                 0 |     35 |     23 |     58
+                                                   |  35.00 |  23.00 |  58.00
+                                                   |  60.34 |  39.66 |
+                                                   |  76.09 |  42.59 |
+                                          ---------+--------+--------+
+                                                 1 |     11 |     31 |     42
+                                                   |  11.00 |  31.00 |  42.00
+                                                   |  26.19 |  73.81 |
+                                                   |  23.91 |  57.41 |
+                                          ---------+--------+--------+
+                                          Total          46       54      100
+                                                      46.00    54.00   100.00
+

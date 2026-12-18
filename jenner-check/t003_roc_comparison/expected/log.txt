@@ -1,0 +1,72 @@
+1          /* cap input rows for the captured run */
+2          options obs=100;
+NOTE: Option OBS changed to 100.
+3
+4          /* stand-in for the course datasets hw2.insurance_t_bin / hw2.insurance_t_bin_FINALMODEL / hw2.insurance_v_bin
+5             (the bank's binned insurance data): every predictor is categorical, as the script's header comment describes */
+6          libname hw2 ".";
+NOTE: Libref HW2 was successfully assigned as follows:
+      Engine:        PARQUET
+      Physical Name: /tmp/work/r_fc3ca66612aa407d916eb1351d32d9bb
+7          %macro mk(ds, n, seed);
+8          data &ds;
+9          	call streaminit(&seed);
+10         	do i = 1 to &n;
+11         		INS = (rand('uniform') < 0.40);
+12         		DDA = (rand('uniform') < 0.65 - 0.15*INS);
+13         		NSF = (rand('uniform') < 0.40 + 0.10*INS);
+14         		IRA = (rand('uniform') < 0.35 + 0.20*INS);
+15         		ILS = (rand('uniform') < 0.45);
+16         		MM  = (rand('uniform') < 0.35 + 0.15*INS);
+17         		BRANCH = 'B' || put(1 + floor(rand('uniform')*2), 1.);
+18         		DDABAL_BIN = 'D' || put(1 + (rand('uniform') < 0.4 + 0.3*INS), 1.);
+19         		CHECKS_BIN = 'C' || put(1 + (rand('uniform') < 0.5), 1.);
+20         		TELLER_BIN = 'T' || put(1 + (rand('uniform') < 0.5), 1.);
+21         		SAVBAL_BIN = 'S' || put(1 + (rand('uniform') < 0.4 + 0.2*INS), 1.);
+22         		ATMAMT_BIN = 'A' || put(1 + (rand('uniform') < 0.5), 1.);
+23         		CDBAL_BIN  = 'K' || put(1 + (rand('uniform') < 0.3 + 0.1*INS), 1.);
+24         		INV = (rand('uniform') < 0.5);
+25         		CC  = (rand('uniform') < 0.5);
+26         		if rand('uniform') < 0.15 then INV = .;
+27         		if rand('uniform') < 0.15 then CC = .;
+28         		INV_BIN = put(INV, 4.); if INV = . then INV_BIN = 'MISS';
+29         		CC_BIN  = put(CC, 4.);  if CC = . then CC_BIN = 'MISS';
+30         		HMOWN = (rand('uniform') < 0.6); CCPURC = floor(rand('uniform')*3);
+31         		drop i;
+32         		output;
+33         	end;
+34         run;
+35         %mend;
+36         %mk(hw2.insurance_t_bin_FINALMODEL, 100, 11);
+
+NOTE: The data set HW2.INSURANCE_T_BIN_FINALMODEL has 100 observations and 19 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+37         %mk(hw2.insurance_v_bin, 100, 12);
+
+NOTE: The data set HW2.INSURANCE_V_BIN has 100 observations and 19 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+38
+39         /* Comparing ROC Curves for Interaction and Main Effect Models */
+40         proc logistic data=hw2.insurance_t_bin_FINALMODEL plots(only)=ROC;
+41         	class DDA NSF IRA ILS MM BRANCH DDABAL_BIN CHECKS_BIN TELLER_BIN SAVBAL_BIN ATMAMT_BIN
+42         			CDBAL_BIN INV_BIN CC_BIN / param=ref;
+43         	model INS(event='1') = DDA NSF IRA ILS MM BRANCH DDABAL_BIN CHECKS_BIN TELLER_BIN SAVBAL_BIN ATMAMT_BIN CDBAL_BIN INV_BIN CC_BIN
+44         							DDA*IRA MM*DDABAL_BIN DDABAL_BIN*SAVBAL_BIN / clodds=pl clparm=pl;
+45         	ROC 'Omit Interactions' DDA NSF IRA ILS MM BRANCH DDABAL_BIN CHECKS_BIN TELLER_BIN SAVBAL_BIN ATMAMT_BIN CDBAL_BIN INV_BIN CC_BIN;
+46         	ROCCONTRAST / estimate = allpairs;
+47         	title 'Comparing ROC Curves';
+48         run;
+NOTE: PROCEDURE LOGISTIC used (Total process time):
+      real time           0.32 seconds
+      cpu time            0.31 seconds
+      
+
+49         quit;

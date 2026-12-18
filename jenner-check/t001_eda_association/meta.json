@@ -1,0 +1,8 @@
+{
+  "bundle": "t001_eda_association",
+  "source_file": "EDA_Testing_Assumptions.sas",
+  "source_lines": "18-60",
+  "source_blob_sha": "90b88e61000105a7d2008b90be5bd17f09d4d9b9",
+  "source_commit": "8aef92b24456a8b838a73a2fbb45efc113ae0e68",
+  "notes": "Association of the binary predictors with INS: PROC FREQ chisq/relrisk, odds-ratio table, sorted PROC PRINT. Data: 100-row stand-in for hw.insurance_t created in autoexec.sas. Script is lines 18-60 of the original, unedited."
+}

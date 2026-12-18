@@ -1,0 +1,20 @@
+{
+  "_captured_at": "2026-12-18T17:57:48.082311Z",
+  "_captured_run_id": "r_92fc6305e3b547a0ada2c51142508632",
+  "status": "ok",
+  "exit_code": 0,
+  "log_contains": [
+    "NOTE: The data set HW2.INSURANCE_T_BIN_FINALMODEL has 100 observations and 19 variables.",
+    "NOTE: The data set HW2.INSURANCE_V_BIN has 100 observations and 19 variables.",
+    "NOTE: The data set WORK.PREDPROBS has 100 observations and 21 variables.",
+    "NOTE: PROCEDURE LOGISTIC used (Total process time):"
+  ],
+  "log_does_not_contain": [
+    "ERROR:",
+    "[JENNER-ERROR"
+  ],
+  "diagnostics": {
+    "parse_warnings": [],
+    "runtime_warnings": []
+  }
+}

@@ -1,0 +1,145 @@
+1          /* cap input rows for the captured run */
+2          options obs=100;
+NOTE: Option OBS changed to 100.
+3
+4          /* stand-in for the course dataset hw.insurance_t (bank customers, INS = bought the annuity) */
+5          libname hw ".";
+NOTE: Libref HW was successfully assigned as follows:
+      Engine:        PARQUET
+      Physical Name: /tmp/work/r_1e5dca38c21d412d88edceb4d97ae8bd
+6          data hw.insurance_t;
+7          	call streaminit(2024);
+8          	do i = 1 to 100;
+9          		z = rand('uniform');
+10         		INS = (rand('uniform') < 0.25 + 0.3*(z > 0.6));
+11         		DDA = (rand('uniform') < 0.8 - 0.2*INS);
+12         		DIRDEP = (rand('uniform') < 0.3);
+13         		NSF = (rand('uniform') < 0.1 + 0.1*INS);
+14         		SAV = (rand('uniform') < 0.4);
+15         		ATM = (rand('uniform') < 0.7);
+16         		CD = (rand('uniform') < 0.15 + 0.1*INS);
+17         		IRA = (rand('uniform') < 0.1 + 0.2*INS);
+18         		LOC = (rand('uniform') < 0.1);
+19         		ILS = (rand('uniform') < 0.08 + 0.05*INS);
+20         		MM = (rand('uniform') < 0.12 + 0.15*INS);
+21         		MTG = (rand('uniform') < 0.2);
+22         		SDB = (rand('uniform') < 0.15);
+23         		MOVED = (rand('uniform') < 0.1);
+24         		INAREA = (rand('uniform') < 0.85);
+25         		INV = (rand('uniform') < 0.4); CC = (rand('uniform') < 0.5); HMOWN = (rand('uniform') < 0.6);
+26         		CASHBK = floor(rand('uniform')*3); MMCRED = floor(rand('uniform')*4); CCPURC = floor(rand('uniform')*5);
+27         		RES = substr('RUS',floor(rand('uniform')*3)+1,1);
+28         		BRANCH = 'B' || put(floor(rand('uniform')*5)+1,1.);
+29         		ACCTAGE = 1 + 20*rand('uniform'); DDABAL = 100 + 900*rand('uniform') + 300*INS; DEP = 1+floor(6*rand('uniform'));
+30         		DEPAMT = 50+500*rand('uniform'); CHECKS = 1+floor(15*rand('uniform')); NSFAMT = 1+floor(4*rand('uniform'));
+31         		PHONE = 1+floor(3*rand('uniform')); TELLER = 1+floor(9*rand('uniform')); SAVBAL = 10+700*rand('uniform');
+32         		ATMAMT = 20+300*rand('uniform'); POSAMT = 5+200*rand('uniform'); CDBAL = 100+800*rand('uniform');
+33         		IRABAL = 10+500*rand('uniform'); LOCBAL = 1+90*rand('uniform'); INVBAL = 5+400*rand('uniform');
+34         		ILSBAL = 2+60*rand('uniform'); MMBAL = 10+600*rand('uniform'); MTGBAL = 100+900*rand('uniform');
+35         		CCBAL = 5+300*rand('uniform'); INCOME = 20+80*rand('uniform'); LORES = 1+25*rand('uniform');
+36         		HMVAL = 50+150*rand('uniform'); AGE = 20+60*rand('uniform'); CRSCORE = 500+300*rand('uniform');
+37         		drop i z;
+38         		output;
+39         	end;
+40         run;
+
+NOTE: The data set HW.INSURANCE_T has 100 observations and 47 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.01 seconds
+      cpu time            0.01 seconds
+      
+
+41
+42         /* Define Macro variables */
+43         %let binary = DDA DIRDEP NSF SAV ATM CD IRA LOC ILS MM MTG SDB MOVED INAREA INV CC HMOWN;
+44         %let ordinal = CASHBK MMCRED CCPURC;
+45         %let nominal = RES BRANCH;
+46         %let continuous = ACCTAGE DDABAL DEP DEPAMT CHECKS NSFAMT PHONE TELLER SAVBAL ATMAMT
+47         					POSAMT CDBAL IRABAL LOCBAL INVBAL ILSBAL MMBAL MTGBAL CCBAL INCOME
+48         					LORES HMVAL AGE CRSCORE;
+49
+50         /* Look at relationship with all predictor variables with target variable INS - by var type*/
+51         * Binary variables by INS and save chisq table as dataset MH_B, relrisk (for odds ratios) table as dataset OR;
+52         proc freq data=hw.insurance_t nlevels;
+53         	tables (&binary)*INS / chisq relrisk;
+54         	ods output ChiSq=MH_B RelativeRisks=OR;
+55         run;
+NOTE: There were 100 observations read from the data set HW.INSURANCE_T.
+NOTE: PROCEDURE FREQ used (Total process time):
+      real time           0.08 seconds
+      cpu time            0.08 seconds
+      
+
+56         quit;
+57
+58         * Since we're dealing with binary variables, only show Mantel-Haenszel Chi-Square Test results;
+59         data MH_B;
+60         	set MH_B;
+61         	if Statistic ne "Mantel-Haenszel Chi-Square" then delete;
+62         run;
+
+NOTE: There were 100 observations read from the data set WORK.MH_B.
+NOTE: The data set WORK.MH_B has 14 observations and 5 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.01 seconds
+      cpu time            0.01 seconds
+      
+
+63
+64         proc sort data=MH_B;
+65         	by Prob; *Prob is variable name for p-value in the table;
+66         run;
+NOTE: There were 14 observations read from the data set WORK.MH_B.
+NOTE: The data set WORK.MH_B has 14 observations and 5 variables.
+NOTE: PROCEDURE SORT used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+67
+68         proc print data=MH_B;
+69         run;
+
+NOTE: There were 14 observations read from the data set WORK.MH_B.
+NOTE: PROCEDURE PRINT used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+70
+71         * Do the same for OR table since all we care about is odds ratios for binary variables;
+72         data OR;
+73         	set OR;
+74         	if Statistic ne "Odds Ratio" then delete;
+75         	if Value < 1 then OR = 1/Value; else OR = Value;
+76         run;
+
+NOTE: There were 51 observations read from the data set WORK.OR.
+NOTE: The data set WORK.OR has 17 observations and 6 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.01 seconds
+      cpu time            0.01 seconds
+      
+
+77
+78         proc sort data=OR;
+79         	by descending OR;
+80         run;
+NOTE: There were 17 observations read from the data set WORK.OR.
+NOTE: The data set WORK.OR has 17 observations and 6 variables.
+NOTE: PROCEDURE SORT used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+81
+82         proc print data=OR;
+83         run;
+
+NOTE: There were 17 observations read from the data set WORK.OR.
+NOTE: PROCEDURE PRINT used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+84
